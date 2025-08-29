@@ -1,0 +1,20 @@
+(* Función de activación escalón *)
+stepFunction[x_] := If[x > 0, 1, 0]
+
+(* Perceptrón para la compuerta AND *)
+perceptronAND[input1_, input2_] := Module[
+  {weights, bias, weightedSum},
+  
+  weights = {1, 1};   (* Pesos *)
+  bias = -1.5;        (* Sesgo *)
+  
+  weightedSum = weights.{input1, input2} + bias;
+  stepFunction[weightedSum]
+]
+
+(* Probar el perceptrón con todas las entradas posibles de AND *)
+testInputs = {{0, 0}, {0, 1}, {1, 0}, {1, 1}};
+outputs = perceptronAND @@@ testInputs;
+
+(* Mostrar resultados *)
+Thread[testInputs -> outputs]

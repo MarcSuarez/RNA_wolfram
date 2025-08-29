@@ -1,0 +1,45 @@
+(* Función de activación escalón *)
+stepFunction[x_] := If[x > 0, 1, 0]
+
+(* Perceptrón para la compuerta AND (para usar en XOR) *)
+perceptronAND[input1_, input2_] := Module[
+  {weights, bias, weightedSum},
+  
+  weights = {1, 1};   (* Pesos *)
+  bias = -1.5;        (* Sesgo *)
+  
+  weightedSum = weights.{input1, input2} + bias;
+  stepFunction[weightedSum]
+]
+
+(* Perceptrón para la compuerta OR (para usar en XOR) *)
+perceptronOR[input1_, input2_] := Module[
+  {weights, bias, weightedSum},
+  
+  weights = {1, 1};   (* Pesos *)
+  bias = -0.5;        (* Sesgo *)
+  
+  weightedSum = weights.{input1, input2} + bias;
+  stepFunction[weightedSum]
+]
+
+(* Perceptrón para la compuerta XOR usando múltiples capas *)
+perceptronXOR[input1_, input2_] := Module[
+  {nandOutput, orOutput, finalOutput},
+  
+  (* Primera capa: NAND y OR *)
+  nandOutput = 1 - perceptronAND[input1, input2];  (* NAND = NOT(AND) *)
+  orOutput = perceptronOR[input1, input2];
+  
+  (* Segunda capa: AND de NAND y OR *)
+  finalOutput = perceptronAND[nandOutput, orOutput];
+  
+  finalOutput
+]
+
+(* Probar el perceptrón con todas las entradas posibles de XOR *)
+testInputs = {{0, 0}, {0, 1}, {1, 0}, {1, 1}};
+outputs = perceptronXOR @@@ testInputs;
+
+(* Mostrar resultados *)
+Thread[testInputs -> outputs]
